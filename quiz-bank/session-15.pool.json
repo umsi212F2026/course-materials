@@ -35,6 +35,9 @@
     "learning-topics/deploy-pipeline-2026-10/a-diagnose-from-evidence/swapshelf/q3": "much heavier than the rest: two steps the prompt does not signal",
     "learning-topics/deploy-pipeline-2026-10/a-diagnose-from-evidence/plotshare/q1": "much lighter than the rest: the evidence states the answer",
     "learning-topics/deploy-pipeline-2026-10/a-diagnose-from-evidence/tidecall/q1": "much lighter than the rest: the evidence states the answer",
-    "learning-topics/deploy-pipeline-2026-10/a-diagnose-from-evidence/tidecall/q2": "much lighter than the rest: the evidence states the answer"
+    "learning-topics/deploy-pipeline-2026-10/a-diagnose-from-evidence/tidecall/q2": "much lighter than the rest: the evidence states the answer",
+    "q-estimate-basis": "unclear how much basis, and how specific a reason, earns credit",
+    "learning-topics/debug-deployed-2026-10/a-words/w-mcp-server/q1": "the difference it asks about makes no practical difference to an app, so it grades vocabulary",
+    "q-first-line-of-error": "only needs the trace to hold more than its first line, so once that earns full credit it separates no one"
   }
 }
