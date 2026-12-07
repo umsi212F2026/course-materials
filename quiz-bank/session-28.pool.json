@@ -1,0 +1,37 @@
+{
+  "_note": "The per-session selection: how many questions to draw from each bank on one date. Published, because a practice quiz is generated from this same file by the same library, so students practise the shape they will actually face. It says how many from where and nothing about which questions: the draw is random per student, and the questions themselves live in the sources named below, which students already have.",
+  "session": 28,
+  "date": "2026-12-10",
+  "draw": {
+    "learning-topics/commits-and-history-2026-09/a-words/w-commit | learning-topics/commits-and-history-2026-09/a-words/w-diff | learning-topics/commits-and-history-2026-09/a-words/w-merge | learning-topics/commits-and-history-2026-09/a-words/w-merge-conflict": 1,
+    "learning-topics/coding-agents-2026-09/a-words/w-context | learning-topics/coding-agents-2026-09/a-words/w-model | learning-topics/coding-agents-2026-09/a-words/w-reasoning-effort | learning-topics/coding-agents-2026-09/a-words/w-system-prompt": 1,
+    "learning-topics/react-apps-2026-09/a-words/w-headless-browser | learning-topics/web-backends-2026-09/a-words/w-backend | learning-topics/web-backends-2026-09/a-words/w-database | learning-topics/web-backends-2026-09/a-words/w-fixture | learning-topics/web-backends-2026-09/a-words/w-migration | learning-topics/web-backends-2026-09/a-words/w-schema": 1,
+    "learning-topics/software-design-2026-09/a-words/w-mvp | learning-topics/software-design-2026-09/a-words/w-plan | learning-topics/software-design-2026-09/a-words/w-spec | learning-topics/software-construction-2026-09/a-words/w-code-review | learning-topics/software-construction-2026-09/a-words/w-regression | learning-topics/software-construction-2026-09/a-words/w-tdd": 1,
+    "learning-topics/cloud-hosting-2026-10/a-words/w-cdn | learning-topics/cloud-hosting-2026-10/a-words/w-cold-start | learning-topics/cloud-hosting-2026-10/a-words/w-deploy | learning-topics/cloud-hosting-2026-10/a-words/w-dns | learning-topics/cloud-hosting-2026-10/a-words/w-lock-in | learning-topics/database-hosting-2026-10/a-words/w-seed-data | learning-topics/deploy-config-2026-10/a-words/w-connection-string | learning-topics/deploy-config-2026-10/a-words/w-origin": 1,
+    "learning-topics/debug-deployed-2026-10/a-words/w-build-log | learning-topics/debug-deployed-2026-10/a-words/w-cli | learning-topics/debug-deployed-2026-10/a-words/w-gateway-error | learning-topics/debug-deployed-2026-10/a-words/w-health-check | learning-topics/debug-deployed-2026-10/a-words/w-mcp-server | learning-topics/debug-deployed-2026-10/a-words/w-stack-trace | learning-topics/debug-deployed-2026-10/a-words/w-timeout": 1,
+    "learning-topics/deploy-pipeline-2026-10/a-words/w-auto-deploy | learning-topics/deploy-pipeline-2026-10/a-words/w-branch-protection | learning-topics/deploy-pipeline-2026-10/a-words/w-build-time | learning-topics/deploy-pipeline-2026-10/a-words/w-ci | learning-topics/deploy-pipeline-2026-10/a-words/w-github-actions | learning-topics/deploy-pipeline-2026-10/a-words/w-gitignore | learning-topics/deploy-pipeline-2026-10/a-words/w-pull-request | learning-topics/deploy-pipeline-2026-10/a-words/w-push": 1,
+    "learning-topics/sign-in-and-permissions-2026-10/a-words/w-authentication | learning-topics/sign-in-and-permissions-2026-10/a-words/w-authorization | learning-topics/sign-in-and-permissions-2026-10/a-words/w-identity-provider | learning-topics/sign-in-and-permissions-2026-10/a-words/w-role | learning-topics/sign-in-and-permissions-2026-10/a-words/w-scope | learning-topics/defensive-measures-2026-10/a-words/w-alert | learning-topics/defensive-measures-2026-10/a-words/w-rate-limit": 1,
+
+    "learning-topics/simulation-2026-10/a-words": 1,
+    "learning-topics/simulation-2026-10/a-classify-simulation-question": { "take": 2, "sameScenario": true },
+    "learning-topics/understanding-workflows-2026-10/a-judge-diagram-summary": { "take": 2, "sameScenario": true },
+    "learning-topics/understanding-workflows-2026-10/a-read-course-diagram": { "take": 2, "sameScenario": true },
+    "learning-topics/workflow-steps-design-2026-10/a-contrast-step-splits": { "take": 2, "sameScenario": true },
+    "learning-topics/workflow-steps-design-2026-10/a-pick-sound-defense": 1,
+    "learning-topics/triggers-2026-11/a-words/w-cron-job | learning-topics/triggers-2026-11/a-words/w-work-queue": 1,
+    "learning-topics/triggers-2026-11/a-words/w-event-driven | learning-topics/triggers-2026-11/a-words/w-hook | learning-topics/triggers-2026-11/a-words/w-polling": 1,
+    "learning-topics/triggers-2026-11/a-trace-the-waiting-work": 1,
+    "learning-topics/storing-state-2026-11/a-pick-access": { "take": 2, "sameScenario": true },
+    "learning-topics/storing-state-2026-11/a-words/w-least-privilege | learning-topics/storing-state-2026-11/a-words/w-single-source-truth": 1,
+    "learning-topics/failure-handling-2026-11/a-pick-rerun-outcome": 1,
+    "learning-topics/failure-handling-2026-11/a-pick-noticed-or-not": 1,
+    "learning-topics/permissions-2026-11/a-look-over-steps": { "take": 2, "sameScenario": true },
+    "learning-topics/permissions-2026-11/a-weigh-proposals": { "take": 2, "sameScenario": true },
+    "learning-topics/cloud-workflows-2026-11/a-score-two-plans": { "take": 3, "sameScenario": true }
+  },
+  "exclude": {
+    "q-estimate-basis": "unclear how much basis, and how specific a reason, earns credit",
+    "learning-topics/debug-deployed-2026-10/a-words/w-mcp-server/q1": "the difference it asks about makes no practical difference to an app, so it grades vocabulary",
+    "q-first-line-of-error": "only needs the trace to hold more than its first line, so once that earns full credit it separates no one"
+  }
+}
