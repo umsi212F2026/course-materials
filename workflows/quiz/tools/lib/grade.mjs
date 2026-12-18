@@ -43,7 +43,7 @@ export function parsePartKey(key) {
  *  judge rules on and what a comment or a review quotes, so the stem is never lost from a part. */
 export const partPrompt = (item, part) => (item.prompt?.trim() ? `${item.prompt}\n\n${part.prompt}` : part.prompt);
 
-const UNIT_FIELDS = ["type", "prompt", "choices", "answer", "rubric", "expected"];
+const UNIT_FIELDS = ["type", "prompt", "choices", "answer", "accept", "rubric", "expected"];
 const pickUnit = (src, key, label, prompt) => {
   const unit = { key, label };
   for (const f of UNIT_FIELDS) if (src[f] !== undefined) unit[f] = f === "prompt" ? prompt : src[f];
@@ -92,11 +92,15 @@ export function collectAnswers(drawFile, submissionsFile) {
   return rows;
 }
 
-/** An mcq is right when the stored text equals the recorded answer index. Nothing else
+/** An mcq is right when the stored text equals the recorded answer index, or one of the
+ *  indices in its optional `accept`: choices the credit line also gives full credit, while
+ *  `answer` stays the one best answer the review page and tutor notes show. Nothing else
  *  counts: an empty answer, a stray space, or a value from an older render of the page is
  *  not the answer, and guessing at intent here would be a silent regrade. */
 export function settleMcq(item, text) {
-  return text !== null && text.trim() === String(item.answer) ? "full" : "none";
+  if (text === null) return "none";
+  const right = [item.answer, ...(item.accept ?? [])].map(String);
+  return right.includes(text.trim()) ? "full" : "none";
 }
 
 /** The goals an item names: its `goals` when it carries them, else its one `goal`, else none. */
