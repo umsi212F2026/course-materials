@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
-import { buildQueue, collectAnswers, gradedParts, mergeGrades, parsePartKey, partKey, partPrompt } from "../lib/grade.mjs";
+import { buildQueue, collectAnswers, gradedParts, mergeGrades, parsePartKey, partKey, partPrompt, settleMcq } from "../lib/grade.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
 
@@ -189,6 +189,28 @@ test("a blank part counts as none and needs no verdict", () => {
   const [it] = out.students[0].items;
   assert.equal(it.value, 0.5);
   assert.equal(it.parts[1].credit, "none");
+});
+
+test("settleMcq gives full for the key and for a choice in accept, and nothing else", () => {
+  const item = { type: "mcq", answer: 2, accept: [1] };
+  assert.equal(settleMcq(item, "2"), "full");
+  assert.equal(settleMcq(item, "1"), "full");
+  assert.equal(settleMcq(item, "0"), "none");
+  assert.equal(settleMcq(item, ""), "none");
+  assert.equal(settleMcq(item, null), "none");
+});
+
+test("settleMcq without accept settles on the key alone", () => {
+  const item = { type: "mcq", answer: 2 };
+  assert.equal(settleMcq(item, "2"), "full");
+  assert.equal(settleMcq(item, "1"), "none");
+});
+
+test("an mcq part's accept is honored inside a compound", () => {
+  const c3 = { ...c1, id: "c3", parts: [{ ...partA, accept: [1] }, { ...partA, label: "b", prompt: "Part b?" }] };
+  const out = mergeGrades([crow(c3, { a: "1", b: "0" })], [], opts);
+  assert.deepEqual(out.problems, []);
+  assert.equal(out.students[0].items[0].value, 1);
 });
 
 test("a compound of mcq parts grades with no verdicts", () => {
